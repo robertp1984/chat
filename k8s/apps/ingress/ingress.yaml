@@ -12,23 +12,10 @@ spec:
     - hosts:
         - localhost
         - chat.127.0.0.1.nip.io
-        - authserver.127.0.0.1.nip.io
-        - authserver
         - prometheus.127.0.0.1.nip.io
-        - alertmanager.127.0.0.1.nip.io
       secretName: ingress-tls
   ingressClassName: nginx
   rules:
-    - host: localhost
-      http:
-        paths:
-          - path: /chat(/|$)(.*)
-            pathType: ImplementationSpecific
-            backend:
-              service:
-                name: chat
-                port:
-                  number: 8080
     - host: chat.127.0.0.1.nip.io
       http:
         paths:
@@ -39,26 +26,6 @@ spec:
                 name: chat
                 port:
                   number: 8080
-    - host: authserver.127.0.0.1.nip.io
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: authserver
-                port:
-                  number: 9000
-    - host: authserver
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: authserver
-                port:
-                  number: 9000
     - host: prometheus.127.0.0.1.nip.io
       http:
         paths:
@@ -69,13 +36,3 @@ spec:
                 name: prometheus
                 port:
                   number: 9090
-    - host: alertmanager.127.0.0.1.nip.io
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: alertmanager
-                port:
-                  number: 9093

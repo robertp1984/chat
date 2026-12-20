@@ -1,0 +1,48 @@
+image:
+  pullPolicy: Always
+
+podAnnotations: {}
+podLabels: {}
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations: {}
+  # kubernetes.io/ingress.class: nginx
+  # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: authserver.127.0.0.1.nip.io
+      paths:
+        - path: /
+          pathType: Prefix
+    - host: authserver
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ingress-tls
+      hosts:
+        - authserver.127.0.0.1.nip.io
+        - authserver
+
+
+livenessProbe:
+  httpGet:
+    scheme: HTTP
+
+readinessProbe:
+  httpGet:
+    scheme: HTTP
+
+resources:
+  requests:
+    memory: "128Mi"
+    cpu: "500m"
+  limits:
+    memory: "512Mi"
+    cpu: "2"
+
+env:
+  - name: SERVER_SSL_ENABLED  # Disabled TLS because using an Ingress with TLS termination
+    value: "false"
+
