@@ -18,7 +18,7 @@ helm repo update
 helm install redis bitnami/redis -f helm/redis/values.yaml
 
 # OAuth2 authentication server
-kubectl apply -f apps/authserver/authserver.yaml
+helm install authserver oci://ghcr.io/robertp1984/charts/authserver -f helm/authserver/values.yaml
 
 # Application Chat
 kubectl apply -f apps/chat/chat.yaml
@@ -29,8 +29,7 @@ kubectl create configmap prometheus-rules --from-file=config/prometheus/rules/ -
 kubectl apply -f apps/prometheus/prometheus.yaml
 
 # AlertManager
-kubectl create configmap alertmanager-config --from-file=config/alertmanager --dry-run=client -o yaml | kubectl apply -f -
-kubectl apply -f apps/alertmanager/alertmanager.yaml
+helm install alertmanager oci://ghcr.io/robertp1984/charts/alertmanager -f helm/alertmanager/values.yaml
 
 
 # Ingress with TLS and dummy certificate
