@@ -1,3 +1,10 @@
+image:
+  pullPolicy: Always
+
+podAnnotations: {}
+podLabels:
+  app: alertmanager
+
 # This block is for setting up the ingress for more information can be found here: https://kubernetes.io/docs/concepts/services-networking/ingress/
 ingress:
   enabled: true
